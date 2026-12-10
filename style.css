@@ -1,0 +1,56 @@
+html{scroll-behavior:smooth}body{margin:0}
+a{color:inherit}a:hover{color:var(--accent)}
+.px{box-shadow:0 -4px 0 0 var(--line),0 4px 0 0 var(--line),-4px 0 0 0 var(--line),4px 0 0 0 var(--line)}
+.pxs{box-shadow:0 -4px 0 0 var(--line),0 4px 0 0 var(--line),-4px 0 0 0 var(--line),4px 0 0 0 var(--line),10px 10px 0 0 var(--shadow)}
+.lift{transition:transform .15s steps(2)}.lift:hover{transform:translateY(-6px)}
+.pixel{image-rendering:pixelated}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes load{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes up1{to{transform:translateY(-260px)}}
+@keyframes up2{to{transform:translateY(-620px)}}
+@keyframes side{from{transform:translateX(-90px)}to{transform:translateX(160px)}}
+@keyframes descend{from{top:110px}to{top:calc(100vh - 120px)}}
+@keyframes fly{from{transform:translateX(-20vw)}to{transform:translateX(105vw)}}
+.bob{animation:bob 1.6s steps(4) infinite}.load{animation:load 1.2s steps(3) infinite}
+@supports (animation-timeline: scroll()){
+.up1{animation:up1 linear both;animation-timeline:scroll(nearest)}
+.up2{animation:up2 linear both;animation-timeline:scroll(nearest)}
+.side{animation:side linear both;animation-timeline:scroll(nearest)}
+.descend{animation:descend linear both;animation-timeline:scroll(nearest)}
+.fly{animation:fly linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.floaty{animation:floaty 4s steps(6) infinite}
+@media (max-width: 900px){.bgobj{display:none}}
+@media (prefers-reduced-motion: reduce){.up1,.up2,.side,.descend,.fly,.bob,.load,.floaty,.jumpA,.jumpB,.jumpA .catspr,.jumpB .catspr,.jumpA .cattilt,.jumpB .cattilt{animation:none}}
+
+.wall-l{background-image:url(assets/wall-light.png)}.wall-d{background-image:url(assets/wall-dark.png)}
+.catspr{width:72px;height:72px;background-image:url(assets/momo-sheet.png);background-size:360px 72px;background-position:0 0;image-rendering:pixelated}
+@keyframes moveA{0%,30%{left:var(--fx);bottom:var(--fy)}54%{left:calc((var(--fx) + var(--tx)) / 2);bottom:var(--peak)}78%,100%{left:var(--tx);bottom:var(--ty)}}@keyframes moveB{0%,30%{left:var(--fx);bottom:var(--fy)}54%{left:calc((var(--fx) + var(--tx)) / 2);bottom:var(--peak)}78%,100%{left:var(--tx);bottom:var(--ty)}}
+@keyframes framesA{0%{background-position:-72px 0}14%{background-position:-144px 0}30%{background-position:-216px 0}78%{background-position:-288px 0}92%,100%{background-position:0 0}}@keyframes framesB{0%{background-position:-72px 0}14%{background-position:-144px 0}30%{background-position:-216px 0}78%{background-position:-288px 0}92%,100%{background-position:0 0}}
+@keyframes tiltA{0%,30%{transform:rotate(0)}40%{transform:rotate(-14deg)}54%{transform:rotate(0)}68%{transform:rotate(12deg)}78%,100%{transform:rotate(0)}}@keyframes tiltB{0%,30%{transform:rotate(0)}40%{transform:rotate(-14deg)}54%{transform:rotate(0)}68%{transform:rotate(12deg)}78%,100%{transform:rotate(0)}}
+.jumpA{animation:moveA .8s steps(20) both}.jumpB{animation:moveB .8s steps(20) both}
+.jumpA .catspr{animation:framesA .8s step-end both}.jumpB .catspr{animation:framesB .8s step-end both}
+.jumpA .cattilt{animation:tiltA .8s steps(8) both;transform-origin:50% 80%}.jumpB .cattilt{animation:tiltB .8s steps(8) both;transform-origin:50% 80%}
+button:focus-visible,a:focus-visible{outline:3px dashed var(--accent);outline-offset:6px}
+
+/* Phone layout tweaks for the live site */
+@media (max-width: 640px){
+  header, section, footer{padding-left:20px!important;padding-right:20px!important}
+  section{padding-top:72px!important}
+  .up1, .up2{display:none!important}
+  .descend{right:2px!important;transform-origin:100% 0}
+  .descend img{width:62px!important;height:41px!important}
+  .descend span{font-size:11px!important;padding:2px 5px!important}
+  h1{font-size:44px!important}
+  h2{font-size:36px!important}
+  #building h2{font-size:30px!important}
+  #goals .pxs{padding:24px!important;gap:24px!important}
+  #goals img{width:200px!important;height:222px!important}
+  #goals .pxs{justify-content:center!important}
+  #goals .pxs > div:first-child{margin:0 auto!important}
+  #top > section:first-of-type > .pxs{height:460px!important}
+  button[aria-label^="Pixelated photo"] img{width:320px!important;height:320px!important}
+  #about .px.wall-l, #about .px.wall-d{height:380px!important}
+  #about button > span.px:last-child{font-size:12px!important;padding:2px 5px!important}
+}

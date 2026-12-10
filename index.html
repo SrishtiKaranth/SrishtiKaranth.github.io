@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srishti Karanth · AI engineer and designer</title>
+<meta name="description" content="Srishti Karanth: AI engineering student specialising in computer vision, with a love for healthcare technology, design and animals.">
+<meta property="og:title" content="Srishti Karanth · AI engineer and designer">
+<meta property="og:description" content="AI engineering student specialising in computer vision. Research, projects, design work and a few pixel pets.">
+<meta property="og:image" content="assets/srishti.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div id="top" style="--bg: {{t.bg}}; --ink: {{t.ink}}; --muted: {{t.muted}}; --card: {{t.card}}; --sky: {{t.sky}}; --ground: {{t.ground}}; --ground2: {{t.ground2}}; --ice: {{t.ice}}; --lav: {{t.lav}}; --mint: {{t.mint}}; --peach: {{t.peach}}; --blush: {{t.blush}}; --butter: {{t.butter}}; --goal: {{t.goal}}; --line: {{t.line}}; --shadow: {{t.shadow}}; --accent: {{t.accent}}; --btn: {{t.btn}}; --btntext: {{t.btntext}}; --dash: {{t.dash}}; --spark: {{t.spark}}; --cloud: {{t.cloud}}; --ledge: {{t.ledge}}; position: relative; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; overflow-x: clip">
+
+<div aria-hidden="true" style="position: sticky; top: 0; height: 0; z-index: 10; pointer-events: none">
+<div class="descend" style="position: absolute; right: 20px; top: 110px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span class="px" style="background: var(--card); padding: 3px 8px; font-family: 'Pixelify Sans', sans-serif; font-size: 13px; color: var(--ink)">simba</span>
+<img class="pixel bob" src="assets/simba.png" alt="" style="display: block; width: 104px; height: 68px">
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{objs}}" as="o" hint-placeholder-count="11">
+<div class="bgobj {{o.cls}}" style="position: absolute; top: {{o.top}}; left: {{o.left}}">
+<img class="pixel floaty" src="{{o.src}}" alt="" style="display: block; width: {{o.size}}; height: {{o.size}}; animation-delay: {{o.delay}}">
+</div>
+</sc-for>
+<sc-for list="{{sparks}}" as="s" hint-placeholder-count="14">
+<div class="{{s.cls}}" style="position: absolute; top: {{s.top}}; left: {{s.left}}; width: {{s.size}}; height: {{s.size}}; background: var(--spark); box-shadow: {{s.size}} 0 0 0 var(--spark), -{{s.size}} 0 0 0 var(--spark), 0 {{s.size}} 0 0 var(--spark), 0 -{{s.size}} 0 0 var(--spark); opacity: .7"></div>
+</sc-for>
+</div>
+
+<header style="position: relative; max-width: 1200px; margin: 0 auto; padding: 28px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#top" style="font-family: 'Pixelify Sans', sans-serif; font-size: 28px; font-weight: 700; text-decoration: none">srishti<span style="color: var(--accent)">.</span>k</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Pixelify Sans', sans-serif; font-size: 18px">
+<a href="#about" style="text-decoration: none; padding: 10px 14px">About me</a>
+<a href="#skills" style="text-decoration: none; padding: 10px 14px">Skills</a>
+<a href="#interests" style="text-decoration: none; padding: 10px 14px">Interests</a>
+<a href="#goals" style="text-decoration: none; padding: 10px 14px">Future goals</a>
+</nav>
+<button class="px" onClick="{{toggleTheme}}" aria-label="{{themeAria}}" title="{{themeAria}}" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: var(--card); border: 0; padding: 0; cursor: pointer">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(10, 3px); grid-auto-rows: 3px">
+<sc-for list="{{themeIcon}}" as="p" hint-placeholder-count="100"><span style="background: {{p.c}}"></span></sc-for>
+</span>
+</button>
+</header>
+
+<section style="position: relative; max-width: 1200px; margin: 0 auto; padding: 32px 40px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div class="pxs" style="flex: 1 1 460px; position: relative; background: var(--sky); height: 600px; overflow: hidden">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; top: 48px; left: 48px; width: 56px; height: 56px; background: #f8e7a8">
+<div style="position: absolute; top: -10px; left: 18px; width: 44px; height: 44px; background: var(--sky)"></div>
+</div>
+</sc-if>
+<div class="side" aria-hidden="true" style="position: absolute; top: 72px; left: 40px">
+<div style="width: 48px; height: 16px; margin-left: 24px; background: var(--cloud)"></div>
+<div style="width: 112px; height: 24px; background: var(--cloud)"></div>
+</div>
+<div class="side" aria-hidden="true" style="position: absolute; top: 200px; left: 52%">
+<div style="width: 32px; height: 12px; margin-left: 16px; background: var(--cloud)"></div>
+<div style="width: 80px; height: 18px; background: var(--cloud)"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: var(--ground); border-top: 8px solid var(--ground2)"></div>
+<div class="px" style="position: absolute; top: 40px; right: 36px; max-width: 230px; background: var(--card); padding: 16px 18px; font-family: 'Pixelify Sans', sans-serif; font-size: 24px; line-height: 1.2; z-index: 2">{{bubble}}
+<span aria-hidden="true" style="position: absolute; left: 30px; bottom: -20px; width: 16px; height: 16px; background: var(--card); box-shadow: -4px 0 0 0 var(--line), 4px 0 0 0 var(--line), 0 4px 0 0 var(--line)"></span>
+</div>
+<button onClick="{{nextBubble}}" aria-label="Pixelated photo of Srishti. Shows the next line in the speech bubble." style="position: absolute; left: 8px; bottom: 0; background: none; border: 0; padding: 0; cursor: pointer">
+<img class="pixel" src="assets/srishti.png" alt="Pixelated photo of Srishti in a denim jacket, hand in her hair" style="display: block; width: 420px; height: 420px">
+</button>
+<button class="px" onClick="{{nextBubble}}" aria-label="Next line" style="position: absolute; right: 24px; bottom: 18px; background: var(--card); border: 0; padding: 4px 10px; font-family: 'Pixelify Sans', sans-serif; font-size: 15px; color: var(--ink); cursor: pointer; z-index: 2">{{bubbleHint}}</button>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--muted)">hey, it's</div>
+<h1 style="margin: 8px 0 0; font-family: 'Pixelify Sans', sans-serif; font-size: clamp(44px, 5.4vw, 76px); line-height: 1; font-weight: 700">Srishti Karanth</h1>
+<p style="margin: 24px 0 0; font-size: 22px; line-height: 1.5">I'm an AI engineering student specialising in computer vision. I've spent the last few years building data pipelines and machine-learning systems, and the work I care about most is in healthcare. Outside of engineering, I design.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; font-size: 15px; font-weight: 500">
+<span class="px" style="background: var(--lav); padding: 6px 12px">Erasmus Mundus scholar</span>
+<span class="px" style="background: var(--butter); padding: 6px 12px">Currently in Palma de Mallorca, open to relocate</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px">
+<a class="pxs" href="https://linkedin.com/in/srishti-karanth29" target="_blank" rel="noopener" style="font-family: 'Pixelify Sans', sans-serif; font-size: 20px; font-weight: 600; text-decoration: none; color: var(--btntext); background: var(--btn); padding: 14px 22px">Say hello</a>
+</div>
+<div style="margin-top: 36px; font-family: 'Pixelify Sans', sans-serif; font-size: 15px; color: var(--muted)">Simba follows you down the page</div>
+</div>
+</section>
+
+<section id="about" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--accent)">01 · about me</div>
+<div style="display: flex; flex-wrap: wrap; gap: 56px; margin-top: 16px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 48px; line-height: 1.05; font-weight: 700">Who I am, so far</h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6">The Matrix is the reason I got into AI. It paints a dystopia, a picture of how badly technology can go wrong, and after the movie I kept thinking about the opposite: what it would take to use it for the right things. That question is what led me to study artificial intelligence.</p>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6">I've always been drawn to veterinary science, and that pull towards caring for living things never left. Today it shapes where I want to go: the healthcare industry, using technology to look after people and animals.</p>
+</div>
+<div style="flex: 1 1 600px; min-width: 0">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; color: var(--muted)">my journey · pick a ledge and watch Momo climb</div>
+<div class="px {{wallCls}}" style="position: relative; margin-top: 16px; height: 410px; background-color: var(--sky); background-size: 192px 96px; image-rendering: pixelated; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: var(--ground); border-top: 6px solid var(--ground2)"></div>
+<sc-for list="{{weeds}}" as="w" hint-placeholder-count="7">
+<img class="pixel" src="assets/weed.png" alt="" aria-hidden="true" style="position: absolute; left: {{w.left}}; bottom: {{w.bottom}}; width: 40px; height: 28px">
+</sc-for>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="4">
+<button class="lift" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" aria-label="{{s.aria}}" style="position: absolute; left: {{s.left}}; bottom: {{s.bottom}}; width: 22%; background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; gap: 8px; color: var(--ink); font-family: 'Pixelify Sans', sans-serif">
+<span class="px" style="height: 18px; background: {{s.slab}}"></span>
+<span class="px" style="align-self: center; background: var(--card); padding: 3px 8px; font-size: 15px; font-weight: 600; white-space: nowrap">{{s.n}} · {{s.place}}</span>
+</button>
+</sc-for>
+<div class="{{catJump}}" style="position: absolute; left: {{catLeft}}; bottom: {{catBottom}}; width: 72px; height: 72px; z-index: 2; --fx: {{hop.fx}}; --fy: {{hop.fy}}; --tx: {{catLeft}}; --ty: {{catBottom}}; --peak: {{hop.peak}}">
+<div style="transform: scaleX({{hop.dir}})">
+<div class="cattilt">
+<div class="catspr" role="img" aria-label="Momo, my cat, in pixel art"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pxs" style="margin-top: 28px; background: {{stop.bg}}; padding: 24px 28px">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 14px; color: var(--muted)">{{stop.years}}</div>
+<div style="margin-top: 4px; font-family: 'Pixelify Sans', sans-serif; font-size: 24px; font-weight: 700">{{stop.title}}</div>
+<p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55">{{stop.text}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="research" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--accent)">02 · research</div>
+<h2 style="margin: 12px 0 0; font-family: 'Pixelify Sans', sans-serif; font-size: 48px; line-height: 1.05; font-weight: 700">Research</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 32px; margin-top: 32px">
+<div class="pxs" style="background: var(--card); padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Pixelify Sans', sans-serif; font-size: 14px; color: var(--muted)">published · IJRPR, April 2024 · Bangalore</span>
+<h3 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700">OptiPave: real-time pothole reporting</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">A YOLOv8 model spots potholes in live or uploaded road video, sorts them by severity and pins each one on an interactive map, so road authorities can see what to fix first. Built in Python with OpenCV and Streamlit, and presented at the National Project Expo.</p>
+<a class="px" href="https://ijrpr.com/uploads/V5ISSUE4/IJRPR25613.pdf" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 6px; font-family: 'Pixelify Sans', sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; background: var(--butter); padding: 8px 14px">Read the paper</a>
+</div>
+<div class="pxs" style="background: var(--card); padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Pixelify Sans', sans-serif; font-size: 14px; color: var(--muted)">in preparation for Bioinformatics · Turku</span>
+<h3 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700">CompactMD: cheaper AI compression for protein simulations</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">With my teammates, I benchmarked traditional and AI-based compressors on simulations of proteins, nucleic acids and lipid membranes. One surprise: the AI model was often bigger than the data it compressed.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">So we built CompactMD, which trains on a small set of frames that cover the protein's range of shapes, in lighter precision. On six protein systems it cut training time by more than 60% on most and roughly halved the model size, with similar accuracy.</p>
+<a class="px" href="https://github.com/DIE-MD-Compresison-and-Visualization/compactMD" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 6px; font-family: 'Pixelify Sans', sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; background: var(--mint); padding: 8px 14px">View on GitHub</a>
+</div>
+</div>
+</section>
+
+<section id="skills" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--accent)">03 · skills</div>
+<h2 style="margin: 12px 0 0; font-family: 'Pixelify Sans', sans-serif; font-size: 48px; line-height: 1.05; font-weight: 700">My inventory</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 32px">
+<sc-for list="{{skills}}" as="k" hint-placeholder-count="6">
+<div class="pxs lift" style="background: {{k.bg}}; padding: 26px 28px">
+<h3 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 24px; font-weight: 700">{{k.title}}</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 16px; font-size: 15px; font-weight: 500">
+<sc-for list="{{k.items}}" as="it" hint-placeholder-count="5"><span class="px" style="background: var(--card); padding: 4px 10px">{{it.t}}</span></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 32px 0 0; font-size: 16px; color: var(--muted)">Languages I speak: English (C2), Kannada (native), Hindi (fluent), Spanish (learning).</p>
+</section>
+
+<section id="interests" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--accent)">04 · interests<div class="fly" aria-hidden="true" style="position: relative; height: 0">
+<span style="position: absolute; top: -34px; left: 138px; display: flex; align-items: center; gap: 10px">
+<span style="display: flex; gap: 8px"><span style="width: 12px; height: 4px; background: var(--dash)"></span><span style="width: 12px; height: 4px; background: var(--dash)"></span><span style="width: 12px; height: 4px; background: var(--dash)"></span></span>
+<span style="display: grid; grid-template-columns: repeat(10, 5px); grid-auto-rows: 5px; transform: rotate(90deg)">
+<sc-for list="{{plane}}" as="p" hint-placeholder-count="100"><span style="background: {{p.c}}"></span></sc-for>
+</span>
+</span>
+</div></div>
+<h2 style="margin: 12px 0 0; font-family: 'Pixelify Sans', sans-serif; font-size: 48px; line-height: 1.05; font-weight: 700">Off the clock</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; align-items: stretch">
+<div class="pxs" style="flex: 2 1 560px; min-width: 0; background: var(--lav); padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0; max-width: 460px">
+<div class="px" style="background: #000000; aspect-ratio: 1 / 1; overflow: hidden">
+<img src="{{art.src}}" alt="{{art.alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(10, 6px); grid-auto-rows: 6px">
+<sc-for list="{{cursor}}" as="p" hint-placeholder-count="100"><span style="background: {{p.c}}"></span></sc-for>
+</span>
+<h3 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 34px; font-weight: 700">Designing</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">I've always doodled in the margins of my notebooks. In college that turned into digital art for student clubs, like the pieces here, and then into UI/UX and building apps, which led to an internship as a UI/UX designer for a US-based client.</p>
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; color: var(--muted)">{{art.count}}</div>
+<div style="display: flex; gap: 14px; align-items: center">
+<button class="px" onClick="{{prevArt}}" aria-label="Previous artwork" style="font-family: 'Pixelify Sans', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); background: var(--card); border: 0; width: 48px; height: 48px; cursor: pointer">&lt;</button>
+<button class="px" onClick="{{nextArt}}" aria-label="Next artwork" style="font-family: 'Pixelify Sans', sans-serif; font-size: 20px; font-weight: 700; color: var(--btntext); background: var(--btn); border: 0; width: 48px; height: 48px; cursor: pointer">&gt;</button>
+<span style="display: flex; gap: 8px; margin-left: 6px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><button onClick="{{d.go}}" aria-label="{{d.label}}" style="width: 14px; height: 14px; padding: 0; border: 0; background: {{d.c}}; cursor: pointer"></button></sc-for>
+</span>
+</div>
+</div>
+</div>
+<div class="pxs" style="flex: 1 1 300px; min-width: 0; background: var(--mint); padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 34px; font-weight: 700">Travelling</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">New places, new food, new people. I love all of it. Twelve flags collected so far:</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 16px 12px; margin-top: 6px">
+<sc-for list="{{flags}}" as="f" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<span role="img" aria-label="{{f.name}} flag" class="px" style="display: grid; grid-template-columns: repeat(15, 4px); grid-auto-rows: 4px">
+<sc-for list="{{f.cells}}" as="p" hint-placeholder-count="150"><span style="background: {{p.c}}"></span></sc-for>
+</span>
+<span style="font-family: 'Pixelify Sans', sans-serif; font-size: 13px">{{f.name}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="building" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--accent)">05 · now building</div>
+<div class="pxs" style="margin-top: 16px; background: var(--ice); padding: 28px 36px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 160px; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.18) 22px 34px)"></div>
+<div style="position: relative; flex: 0 0 auto">
+<h2 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 36px; line-height: 1; font-weight: 700">Polar Pals</h2>
+<span style="display: flex; align-items: center; gap: 10px; margin-top: 10px; font-family: 'Pixelify Sans', sans-serif; font-size: 14px; color: var(--muted)">solo project · in progress
+<span aria-hidden="true" style="display: flex; gap: 4px">
+<span class="load" style="width: 10px; height: 10px; background: var(--ink)"></span>
+<span class="load" style="width: 10px; height: 10px; background: var(--ink); animation-delay: .2s"></span>
+<span class="load" style="width: 10px; height: 10px; background: var(--ink); animation-delay: .4s"></span>
+</span></span>
+</div>
+<p style="position: relative; flex: 1 1 480px; margin: 0; font-size: 17px; line-height: 1.55">Living away from home showed me how quietly people drift apart. So I'm building an app that helps friends and family stay in touch, with a twist that makes keeping up feel like a game you want to play, not a chore on your list.</p>
+</div>
+</section>
+
+<section id="goals" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--accent)">06 · future goals</div>
+<div class="pxs" style="margin-top: 16px; background: var(--goal); padding: 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 0 0 auto; position: relative; padding-top: 56px">
+<sc-if value="{{woof}}" hint-placeholder-val="{{ false }}">
+<span class="px" style="position: absolute; top: 0; right: -10px; background: var(--card); padding: 6px 12px; font-family: 'Pixelify Sans', sans-serif; font-size: 20px">woof!</span>
+</sc-if>
+<button onClick="{{toggleWoof}}" aria-label="Pixel Sasha. Click to say hi." style="background: none; border: 0; padding: 0; cursor: pointer">
+<img class="pixel {{sashaAnim}}" src="assets/sasha.png" alt="Pixelated photo of Sasha, a white puppy with a black ear and eye patch, tongue out, in a red collar" style="display: block; width: 256px; height: 284px">
+</button>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 56px; line-height: 1; font-weight: 700">Sashabytes</h2>
+<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.65">Ever since I was a kid, I've dreamed of a place where animals who need looking after always have someone. Sashabytes is that dream with a name: a company and a shelter, back home in India. It's named after my dog Sasha, who loves to bite, with a tech twist: bites became bytes.</p>
+<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.65">Healthcare technology is my way there. The same smart monitoring and AI predictions that catch problems early for patients can keep shelter animals healthy, and building that tech is how I'll grow the company that funds and runs the shelter.</p>
+</div>
+</div>
+</section>
+
+<footer id="hello" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 128px; box-sizing: border-box; text-align: center">
+<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 18px; color: var(--accent)">07 · say hello</div>
+<h2 style="margin: 12px 0 0; font-family: 'Pixelify Sans', sans-serif; font-size: 56px; line-height: 1; font-weight: 700">Connect with me</h2>
+<p style="margin: 16px auto 0; max-width: 560px; font-size: 19px; line-height: 1.6">If you'd like to talk more about AI, healthcare tech, design or dogs, I'd love to hear from you.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 32px">
+<a class="pxs" href="https://linkedin.com/in/srishti-karanth29" target="_blank" rel="noopener" style="font-family: 'Pixelify Sans', sans-serif; font-size: 20px; font-weight: 600; text-decoration: none; color: var(--btntext); background: var(--btn); padding: 14px 26px">LinkedIn</a>
+<a class="pxs" href="https://github.com/SrishtiKaranth" target="_blank" rel="noopener" style="font-family: 'Pixelify Sans', sans-serif; font-size: 20px; font-weight: 600; text-decoration: none; background: var(--card); padding: 14px 26px">GitHub</a>
+</div>
+</footer>
+
+</div>
+</template>
+<noscript><p style="font-family:sans-serif;padding:24px">This portfolio needs JavaScript turned on.</p></noscript>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
