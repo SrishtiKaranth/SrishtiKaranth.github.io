@@ -42,6 +42,8 @@ button:focus-visible,a:focus-visible{outline:3px dashed var(--accent);outline-of
   .descend{right:2px!important}
   .descend img{width:36px!important;height:24px!important}
   h1{font-size:44px!important}
+  .aboutp{font-size:18px!important}
+  #about > .pxs{padding:24px!important}
   h2{font-size:36px!important}
   #building h2{font-size:30px!important}
   #goals .pxs{padding:24px!important;gap:24px!important}
