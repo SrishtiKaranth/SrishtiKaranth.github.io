@@ -52,4 +52,5 @@ button:focus-visible,a:focus-visible{outline:3px dashed var(--accent);outline-of
   button[aria-label^="Pixelated photo"] img{width:320px!important;height:320px!important}
   #about .px.wall-l, #about .px.wall-d{height:380px!important}
   #about button > span.px:last-child{font-size:12px!important;padding:2px 5px!important}
+  #about button:last-of-type > span.px:last-child{align-self:flex-end!important}
 }
