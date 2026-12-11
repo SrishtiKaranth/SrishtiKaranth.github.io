@@ -102,15 +102,16 @@
 <div class="pxs" style="margin-top: 16px; background: var(--card); padding: 32px 40px">
 <p class="aboutp" style="margin: 0; font-size: 22px; line-height: 1.6">I'm from Bangalore, living in Palma for now. Sasha and Simba are my dogs and Momo is my cat; they're the ones running around this page. I love designing, and I'm a trained classical dancer. Every day I'm working on becoming a better engineer, and a better person.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 56px; margin-top: 56px; align-items: center">
-<div style="flex: 1 1 340px; min-width: 0">
-<h2 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 48px; line-height: 1.05; font-weight: 700">How it started</h2>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6">The Matrix is the reason I got into AI. It paints a dystopia, a picture of how badly technology can go wrong, and after the movie I kept thinking about the opposite: what it would take to use it for the right things. That question is what led me to study artificial intelligence.</p>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6">I've always been drawn to veterinary science, and that pull towards caring for living things never left. Today it shapes where I want to go: the healthcare industry, using technology to care for people and animals.</p>
+<h2 style="margin: 64px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05">How it started</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 48px; margin-top: 20px; font-size: 19px; line-height: 1.6">
+<p style="margin: 0; font-size: 19px; line-height: 1.6">The Matrix is the reason I got into AI. It paints a dystopia, a picture of how badly technology can go wrong, and after the movie I kept thinking about the opposite: what it would take to use it for the right things. That question is what led me to study artificial intelligence.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.6">I've always been drawn to veterinary science, and that pull towards caring for living things never left. Today it shapes where I want to go: the healthcare industry, using technology to care for people and animals.</p>
 </div>
-<div style="flex: 1 1 600px; min-width: 0">
-<div style="font-family: 'Pixelify Sans', sans-serif; font-size: 16px; color: var(--muted)">my journey · pick a ledge and watch Momo climb</div>
-<div class="px {{wallCls}}" style="position: relative; margin-top: 16px; height: 410px; background-color: var(--sky); background-size: 192px 96px; image-rendering: pixelated; overflow: hidden">
+<h2 style="margin: 64px 0 0; font-family: 'Pixelify Sans', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05">My journey</h2>
+<div style="margin-top: 8px; font-family: 'Pixelify Sans', sans-serif; font-size: 16px; color: var(--muted)">pick a ledge and watch Momo climb</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 20px; align-items: center">
+<div style="flex: 3 1 520px; min-width: 0">
+<div class="px {{wallCls}}" style="position: relative; height: 410px; background-color: var(--sky); background-size: 192px 96px; image-rendering: pixelated; overflow: hidden">
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: var(--ground); border-top: 6px solid var(--ground2)"></div>
 <sc-for list="{{weeds}}" as="w" hint-placeholder-count="7">
 <img class="pixel" src="assets/weed.png" alt="" aria-hidden="true" style="position: absolute; left: {{w.left}}; bottom: {{w.bottom}}; width: 40px; height: 28px">
@@ -129,7 +130,9 @@
 </div>
 </div>
 </div>
-<div class="pxs" style="margin-top: 28px; background: {{stop.bg}}; padding: 24px 28px">
+</div>
+<div style="flex: 2 1 320px; min-width: 0">
+<div class="pxs" style="background: {{stop.bg}}; padding: 24px 28px">
 <div style="font-family: 'Pixelify Sans', sans-serif; font-size: 14px; color: var(--muted)">{{stop.years}}</div>
 <div style="margin-top: 4px; font-family: 'Pixelify Sans', sans-serif; font-size: 24px; font-weight: 700">{{stop.title}}</div>
 <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.55">{{stop.text}}</p>
