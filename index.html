@@ -169,7 +169,19 @@
 </div>
 </sc-for>
 </div>
-<p style="margin: 32px 0 0; font-size: 16px; color: var(--muted)">Languages I speak: English (C2), Kannada (native), Hindi (fluent), Spanish (learning).</p>
+<div class="pxs" style="margin-top: 32px; background: var(--card); padding: 22px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px">
+<h3 style="margin: 0; font-family: 'Pixelify Sans', sans-serif; font-size: 24px; font-weight: 700">Languages I speak</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 36px">
+<sc-for list="{{spoken}}" as="l" hint-placeholder-count="4">
+<div role="img" aria-label="{{l.aria}}" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; font-weight: 500">{{l.name}} <span style="color: var(--muted); font-weight: 400">· {{l.level}}</span></span>
+<span aria-hidden="true" style="display: flex; gap: 3px">
+<sc-for list="{{l.bars}}" as="b" hint-placeholder-count="5"><span style="width: 14px; height: 8px; background: {{b.c}}"></span></sc-for>
+</span>
+</div>
+</sc-for>
+</div>
+</div>
 </section>
 
 <section id="interests" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 40px 0; box-sizing: border-box">

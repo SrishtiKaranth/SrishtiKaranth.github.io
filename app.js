@@ -40,6 +40,10 @@ class Component extends DCLogic {
     };
     const pal = { k: t.line, w: '#ffffff', b: '#7d9cc4' };
     const cells = (n) => icons[n].join('').split('').map((ch) => ({ c: ch === '.' ? 'transparent' : pal[ch] }));
+    const spoken = [['English', 'C2', 5], ['Kannada', 'native', 5], ['Hindi', 'fluent', 4], ['Spanish', 'learning', 2]].map(([name, level, n]) => ({
+      name, level, aria: name + ': ' + level,
+      bars: [0, 1, 2, 3, 4].map((i) => ({ c: i < n ? 'var(--accent)' : 'var(--dash)' }))
+    }));
     const skills = [
       { title: 'Programming languages', bg: 'var(--lav)', items: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
       { title: 'ML and deep learning', bg: 'var(--blush)', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'Hugging Face Transformers', 'OpenCV', 'YOLOv8', 'Pandas'] },
@@ -88,7 +92,7 @@ class Component extends DCLogic {
       stops, stop: S[sel], weeds, catLeft: (ledge(this.state.catAt).left + 6) + '%', catBottom: (ledge(this.state.catAt).bottom + 50) + 'px',
       hop: (() => { const f = ledge(this.state.hopFrom), to = ledge(this.state.catAt), up = this.state.catAt >= this.state.hopFrom; return { fx: (f.left + 6) + '%', fy: (f.bottom + 50) + 'px', peak: (Math.max(f.bottom, to.bottom) + 50 + 56) + 'px', dir: up ? 1 : -1 }; })(),
       catJump: !this.state.hopping ? 'bob' : (this.state.hopN % 2 ? 'jumpA' : 'jumpB'),
-      skills, cursor: cells('cursor'), plane: cells('plane'), sparks,
+      skills, spoken, cursor: cells('cursor'), plane: cells('plane'), sparks,
       art: { ...arts[a], count: (a + 1) + ' / ' + arts.length },
       prevArt: () => this.setState({ art: a - 1 }), nextArt: () => this.setState({ art: a + 1 }),
       dots: arts.map((x, i) => ({ c: i === a ? 'var(--ink)' : 'var(--card)', label: 'Artwork ' + (i + 1), go: () => this.setState({ art: i }) })),
