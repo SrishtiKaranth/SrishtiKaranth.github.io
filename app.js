@@ -40,7 +40,7 @@ class Component extends DCLogic {
     };
     const pal = { k: t.line, w: '#ffffff', b: '#7d9cc4' };
     const cells = (n) => icons[n].join('').split('').map((ch) => ({ c: ch === '.' ? 'transparent' : pal[ch] }));
-    const spoken = [['English', 'C2', 5], ['Kannada', 'native', 5], ['Hindi', 'fluent', 4], ['Spanish', 'learning', 2]].map(([name, level, n]) => ({
+    const spoken = [['English', 'C2', 5], ['Kannada', 'native', 5], ['Hindi', 'fluent', 5], ['Spanish', 'learning', 2]].map(([name, level, n]) => ({
       name, level, aria: name + ': ' + level,
       bars: [0, 1, 2, 3, 4].map((i) => ({ c: i < n ? 'var(--accent)' : 'var(--dash)' }))
     }));
