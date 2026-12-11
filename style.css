@@ -39,9 +39,8 @@ button:focus-visible,a:focus-visible{outline:3px dashed var(--accent);outline-of
   header, section, footer{padding-left:20px!important;padding-right:20px!important}
   section{padding-top:72px!important}
   .up1, .up2{display:none!important}
-  .descend{right:2px!important;transform-origin:100% 0}
-  .descend img{width:62px!important;height:41px!important}
-  .descend span{font-size:11px!important;padding:2px 5px!important}
+  .descend{right:2px!important}
+  .descend img{width:36px!important;height:24px!important}
   h1{font-size:44px!important}
   h2{font-size:36px!important}
   #building h2{font-size:30px!important}
